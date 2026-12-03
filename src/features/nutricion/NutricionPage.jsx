@@ -1,4 +1,5 @@
 import styles from './NutricionPage.module.css'
+import PerfilAlimentario from './components/PerfilAlimentario/PerfilAlimentario'
 
 // Asignación de HU del equipo de nutrición:
 // SP — HU 4.1.1
@@ -21,7 +22,7 @@ function NutricionPage() {
     <section className={styles.module}>
       <h1>Nutrición y Perfiles</h1>
       <p>Configura preferencias alimentarias y consulta recomendaciones orientadas a bienestar.</p>
-      <article className={styles.placeholderCard}>Placeholder del módulo nutricional (en construcción).</article>
+      <PerfilAlimentario />
     </section>
   )
 }
