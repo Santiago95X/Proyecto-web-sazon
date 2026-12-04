@@ -14,6 +14,10 @@
   list-style: none;
 }
 
+.listaChips > li {
+  max-width: 100%;
+}
+
 .nutricion-perfil-chip {
   max-width: 100%;
   padding: var(--space-xs) var(--space-md);
@@ -22,6 +26,7 @@
   border-radius: var(--radius-full);
   background: var(--color-bg-secondary);
   color: var(--color-text);
+  font-family: inherit;
   font-size: var(--text-sm);
 }
 
