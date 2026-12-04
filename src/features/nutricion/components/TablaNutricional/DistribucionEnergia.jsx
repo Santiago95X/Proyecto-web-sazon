@@ -21,9 +21,11 @@ export default function DistribucionEnergia({ nutrientes = [] }) {
       <ul className={styles.leyenda} role="list">
         {distribucion.map(({ id, nombre, porcentaje }) => (
           <li key={id}>
-            <span className={`${styles.punto} ${styles[id]}`} aria-hidden="true" />
-            <span>{nombre}</span>
             <strong>{porcentaje}%</strong>
+            <span className={styles.macroNombre}>
+              <span className={`${styles.punto} ${styles[id]}`} aria-hidden="true" />
+              {nombre}
+            </span>
           </li>
         ))}
       </ul>

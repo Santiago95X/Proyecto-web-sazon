@@ -3,6 +3,7 @@ import { usePorcionNutricional } from '../../hooks/usePorcionNutricional'
 import { calcularPorcentajeDiario, formatearNumero } from '../../utils/formatoNutricional'
 import DistribucionEnergia from './DistribucionEnergia'
 import FilaNutriente from './FilaNutriente'
+import ResumenCalorias from './ResumenCalorias'
 import SelectorPorcion from './SelectorPorcion'
 import styles from './TablaNutricional.module.css'
 
@@ -22,13 +23,12 @@ export default function DetalleNutricional({
   return (
     <div className={styles.contenido}>
       <div className={styles.resumen}>
-        <div className={styles.calorias} aria-live="polite">
-          <span>Calorías en {formatearNumero(gramos)} g</span>
-          <span className={styles.caloriasValor}>
-            <strong>{formatearNumero(calorias)}</strong> {energia.unidad}
-          </span>
-          <span>{calcularPorcentajeDiario(calorias, energia.valorDiario)}% del valor diario</span>
-        </div>
+        <ResumenCalorias
+          calorias={calorias}
+          unidad={energia.unidad}
+          gramos={gramos}
+          porcentaje={calcularPorcentajeDiario(calorias, energia.valorDiario) ?? 0}
+        />
 
         <SelectorPorcion
           opciones={opcionesPorcion}
