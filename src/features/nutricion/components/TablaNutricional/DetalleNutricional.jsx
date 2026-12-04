@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { usePorcionNutricional } from '../../hooks/usePorcionNutricional'
-import { calcularPorcentajeDiario, escalarValor, formatearNumero, formatearPorcentaje } from '../../utils/formatoNutricional'
+import { calcularPorcentajeDiario, escalarValor, formatearNumero } from '../../utils/formatoNutricional'
 import DistribucionEnergia from './DistribucionEnergia'
 import FilaNutriente from './FilaNutriente'
 import ResumenCalorias from './ResumenCalorias'
