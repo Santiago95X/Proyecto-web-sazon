@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { tablaNutricionalService } from '../services/tablaNutricionalService'
 
-export function useTablaNutricional() {
+export function useTablaNutricional(idReceta) {
   const [tabla, setTabla] = useState(null)
   const [cargando, setCargando] = useState(true)
   const [error, setError] = useState('')
@@ -12,7 +12,7 @@ export function useTablaNutricional() {
 
     async function cargarTabla() {
       try {
-        const respuesta = await tablaNutricionalService.obtenerTablaNutricional()
+        const respuesta = await tablaNutricionalService.obtenerNutricionPorReceta(idReceta)
         if (vigente) setTabla(respuesta)
       } catch {
         if (vigente) setError('No se pudo cargar la información nutricional.')
@@ -25,7 +25,7 @@ export function useTablaNutricional() {
     return () => {
       vigente = false
     }
-  }, [intento])
+  }, [idReceta, intento])
 
   function reintentar() {
     setError('')

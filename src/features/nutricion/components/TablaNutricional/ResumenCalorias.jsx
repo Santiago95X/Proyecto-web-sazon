@@ -1,7 +1,7 @@
-import { formatearNumero } from '../../utils/formatoNutricional'
+import { formatearNumero, formatearPorcentaje } from '../../utils/formatoNutricional'
 import styles from './TablaNutricional.module.css'
 
-export default function ResumenCalorias({ calorias, unidad, gramos, porcentaje = 0 }) {
+export default function ResumenCalorias({ calorias, unidad, gramos, porcentaje }) {
   return (
     <div className={styles.calorias} aria-live="polite">
       <div className={styles.caloriasTexto}>
@@ -19,12 +19,12 @@ export default function ResumenCalorias({ calorias, unidad, gramos, porcentaje =
             cy="50"
             r="43"
             pathLength="100"
-            strokeDasharray={`${Math.min(porcentaje, 100)} 100`}
+            strokeDasharray={`${Math.min(porcentaje ?? 0, 100)} 100`}
             transform="rotate(-90 50 50)"
           />
         </svg>
         <span className={styles.anilloTexto}>
-          <strong>{porcentaje}%</strong>
+          <strong>{formatearPorcentaje(porcentaje)}</strong>
           <small>del día</small>
         </span>
       </div>

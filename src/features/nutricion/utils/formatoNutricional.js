@@ -1,18 +1,31 @@
 const formatoNumero = new Intl.NumberFormat('es-CO', { maximumFractionDigits: 1 })
 
+export const SIN_DATO = '—'
 export const GRAMOS_MINIMOS = 10
 export const GRAMOS_MAXIMOS = 1000
 
+function tieneValor(valor) {
+  return valor !== null && valor !== undefined && valor !== '' && Number.isFinite(Number(valor))
+}
+
 export function formatearNumero(valor) {
-  return formatoNumero.format(valor)
+  return tieneValor(valor) ? formatoNumero.format(Number(valor)) : SIN_DATO
 }
 
 export function formatearCantidad(valor, unidad) {
-  return `${formatearNumero(valor)} ${unidad}`
+  return tieneValor(valor) ? `${formatearNumero(valor)} ${unidad}` : SIN_DATO
+}
+
+export function formatearPorcentaje(porcentaje) {
+  return tieneValor(porcentaje) ? `${porcentaje}%` : SIN_DATO
+}
+
+export function escalarValor(valor, factor) {
+  return tieneValor(valor) ? Number(valor) * factor : null
 }
 
 export function calcularPorcentajeDiario(valor, valorDiario) {
-  return valorDiario ? Math.round((valor / valorDiario) * 100) : null
+  return tieneValor(valor) && valorDiario ? Math.round((Number(valor) / valorDiario) * 100) : null
 }
 
 export function validarGramos(texto) {
@@ -26,7 +39,7 @@ export function validarGramos(texto) {
 }
 
 export function calcularDistribucion(nutrientes) {
-  const buscarValor = (id) => nutrientes.find((nutriente) => nutriente.id === id)?.valor ?? 0
+  const buscarValor = (id) => nutrientes.find((nutriente) => nutriente.id === id)?.valor || 0
   const macros = [
     { id: 'proteinas', nombre: 'Proteínas', kcal: buscarValor('proteinas') * 4 },
     { id: 'carbohidratos', nombre: 'Carbohidratos', kcal: buscarValor('carbohidratos') * 4 },

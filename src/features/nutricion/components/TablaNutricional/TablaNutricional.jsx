@@ -2,15 +2,15 @@ import { useTablaNutricional } from '../../hooks/useTablaNutricional'
 import DetalleNutricional from './DetalleNutricional'
 import styles from './TablaNutricional.module.css'
 
-export default function TablaNutricional() {
-  const { tabla, cargando, error, reintentar } = useTablaNutricional()
+export default function TablaNutricional({ idReceta }) {
+  const { tabla, cargando, error, reintentar } = useTablaNutricional(idReceta)
   const tieneDatos = Boolean(tabla?.nutrientes?.length)
 
   return (
     <section className={styles.tarjeta} aria-labelledby="titulo-tabla-nutricional">
       <header className={styles.encabezado}>
         <h2 id="titulo-tabla-nutricional">Información nutricional</h2>
-        <span>Elige tu porción y mira cuánto aporta a tu día.</span>
+        <span>{tabla ? `${tabla.nombreReceta} · elige tu porción` : 'Valores por porción de la receta'}</span>
       </header>
 
       {cargando && <div role="status">Cargando información nutricional…</div>}
@@ -26,7 +26,7 @@ export default function TablaNutricional() {
 
       {!cargando && !error && !tieneDatos && <div>No hay información nutricional para mostrar.</div>}
 
-      {!cargando && !error && tieneDatos && <DetalleNutricional {...tabla} />}
+      {!cargando && !error && tieneDatos && <DetalleNutricional key={tabla.id} {...tabla} />}
     </section>
   )
 }

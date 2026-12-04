@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { usePorcionNutricional } from '../../hooks/usePorcionNutricional'
-import { calcularPorcentajeDiario, formatearNumero } from '../../utils/formatoNutricional'
+import { calcularPorcentajeDiario, escalarValor, formatearNumero, formatearPorcentaje } from '../../utils/formatoNutricional'
 import DistribucionEnergia from './DistribucionEnergia'
 import FilaNutriente from './FilaNutriente'
 import ResumenCalorias from './ResumenCalorias'
@@ -18,7 +18,7 @@ export default function DetalleNutricional({
   const [verMicronutrientes, setVerMicronutrientes] = useState(false)
   const seleccion = usePorcionNutricional(porcion, opcionesPorcion)
   const { factor, gramos, errorGramos, estaGuardada } = seleccion
-  const calorias = energia.valor * factor
+  const calorias = escalarValor(energia.valor, factor)
 
   return (
     <div className={styles.contenido}>
@@ -27,7 +27,7 @@ export default function DetalleNutricional({
           calorias={calorias}
           unidad={energia.unidad}
           gramos={gramos}
-          porcentaje={calcularPorcentajeDiario(calorias, energia.valorDiario) ?? 0}
+          porcentaje={calcularPorcentajeDiario(calorias, energia.valorDiario)}
         />
 
         <SelectorPorcion
@@ -67,7 +67,7 @@ export default function DetalleNutricional({
       </div>
 
       <div className={styles.valores}>
-        <table className={styles.tabla}>
+        <table className={styles['nutricion-tabla']}>
           <caption className={styles.oculto}>Valores nutricionales para {gramos} g</caption>
           <thead>
             <tr>
@@ -81,8 +81,9 @@ export default function DetalleNutricional({
             </tr>
           </thead>
           <tbody>
+            <FilaNutriente nombre="Energía" {...energia} valor={calorias} />
             {nutrientes.map(({ id, valor, ...nutriente }) => (
-              <FilaNutriente key={id} {...nutriente} valor={valor * factor} />
+              <FilaNutriente key={id} {...nutriente} valor={escalarValor(valor, factor)} />
             ))}
           </tbody>
           {micronutrientes.length > 0 && (
@@ -102,7 +103,7 @@ export default function DetalleNutricional({
               </tr>
               {verMicronutrientes &&
                 micronutrientes.map(({ id, valor, ...nutriente }) => (
-                  <FilaNutriente key={id} {...nutriente} valor={valor * factor} />
+                  <FilaNutriente key={id} {...nutriente} valor={escalarValor(valor, factor)} />
                 ))}
             </tbody>
           )}
