@@ -1,12 +1,12 @@
 import FilaNutriente from './FilaNutriente'
 import styles from './TablaNutricional.module.css'
 
-export default function DetalleNutricional({ porcion, energia, nutrientes = [] }) {
+export default function DetalleNutricional({ nombreReceta, porcion, energia, nutrientes = [] }) {
   return (
     <>
       <div className={styles.encabezado}>
         <span className={styles.secundario}>
-          Porción: {porcion.descripcion} ({porcion.gramos} g)
+          {nombreReceta} · {porcion.descripcion} ({porcion.gramos} g)
         </span>
         <span className={styles.energia}>
           <strong className={styles.energiaValor}>{energia.valor}</strong> {energia.unidad}

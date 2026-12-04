@@ -21,7 +21,7 @@ function NutricionPage() {
     <section className={styles.module}>
       <h1>Nutrición y Perfiles</h1>
       <p>Configura preferencias alimentarias y consulta recomendaciones orientadas a bienestar.</p>
-      <TablaNutricional />
+      <TablaNutricional idReceta={1} />
       <PerfilAlimentario />
       <ConfiguracionNutricional />
     </section>

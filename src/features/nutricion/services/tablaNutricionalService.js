@@ -1,7 +1,8 @@
-import { tablaNutricionalSeed } from '../data/tablaNutricionalSeed'
+import { INFORMACION_NUTRICIONAL } from '../data/tablaNutricionalSeed'
 
 export const tablaNutricionalService = {
-  async obtenerTablaNutricional() {
-    return structuredClone(tablaNutricionalSeed)
+  async obtenerNutricionPorReceta(idReceta) {
+    const informacion = INFORMACION_NUTRICIONAL.find((item) => item.idReceta === idReceta)
+    return informacion ? structuredClone(informacion) : null
   },
 }
