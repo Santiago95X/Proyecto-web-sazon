@@ -2,8 +2,8 @@ import { useTablaNutricional } from '../../hooks/useTablaNutricional'
 import DetalleNutricional from './DetalleNutricional'
 import styles from './TablaNutricional.module.css'
 
-export default function TablaNutricional() {
-  const { tabla, cargando, error, reintentar } = useTablaNutricional()
+export default function TablaNutricional({ idReceta }) {
+  const { tabla, cargando, error, reintentar } = useTablaNutricional(idReceta)
   const tieneDatos = Boolean(tabla?.nutrientes?.length)
 
   return (
@@ -23,7 +23,7 @@ export default function TablaNutricional() {
 
       {!cargando && !error && !tieneDatos && <div>No hay información nutricional para mostrar.</div>}
 
-      {!cargando && !error && tieneDatos && <DetalleNutricional {...tabla} />}
+      {!cargando && !error && tieneDatos && <DetalleNutricional key={tabla.id} {...tabla} />}
     </section>
   )
 }

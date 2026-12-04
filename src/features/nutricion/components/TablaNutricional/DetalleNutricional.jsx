@@ -1,24 +1,24 @@
 import { usePorcionNutricional } from '../../hooks/usePorcionNutricional'
-import { calcularPorcentajeDiario, formatearNumero } from '../../utils/formatoNutricional'
+import { calcularPorcentajeDiario, escalarValor, formatearNumero, formatearPorcentaje } from '../../utils/formatoNutricional'
 import DistribucionEnergia from './DistribucionEnergia'
 import FilaNutriente from './FilaNutriente'
 import SelectorPorcion from './SelectorPorcion'
 import styles from './TablaNutricional.module.css'
 
-export default function DetalleNutricional({ porcion, opcionesPorcion = [], energia, nutrientes = [] }) {
+export default function DetalleNutricional({ nombreReceta, porcion, opcionesPorcion = [], energia, nutrientes = [] }) {
   const seleccion = usePorcionNutricional(porcion, opcionesPorcion)
   const { factor, gramos, errorGramos, estaGuardada } = seleccion
-  const calorias = energia.valor * factor
+  const calorias = escalarValor(energia.valor, factor)
 
   return (
     <>
       <div className={styles.encabezado}>
         <span className={styles.secundario}>
-          Porción base: {porcion.descripcion} ({porcion.gramos} g)
+          {nombreReceta} · {porcion.descripcion} ({porcion.gramos} g)
         </span>
         <span className={styles.energia} aria-live="polite">
           <strong className={styles.energiaValor}>{formatearNumero(calorias)}</strong> {energia.unidad} ·{' '}
-          {calcularPorcentajeDiario(calorias, energia.valorDiario)}% VD
+          {formatearPorcentaje(calcularPorcentajeDiario(calorias, energia.valorDiario))} VD
         </span>
       </div>
 
@@ -33,7 +33,7 @@ export default function DetalleNutricional({ porcion, opcionesPorcion = [], ener
 
       <DistribucionEnergia nutrientes={nutrientes} />
 
-      <table className={styles.tabla}>
+      <table className={styles['nutricion-tabla']}>
         <caption className={styles.oculto}>Valores nutricionales para {gramos} g</caption>
         <thead>
           <tr>
@@ -47,8 +47,9 @@ export default function DetalleNutricional({ porcion, opcionesPorcion = [], ener
           </tr>
         </thead>
         <tbody>
+          <FilaNutriente nombre="Energía" {...energia} valor={calorias} />
           {nutrientes.map(({ id, valor, ...nutriente }) => (
-            <FilaNutriente key={id} {...nutriente} valor={valor * factor} />
+            <FilaNutriente key={id} {...nutriente} valor={escalarValor(valor, factor)} />
           ))}
         </tbody>
       </table>
