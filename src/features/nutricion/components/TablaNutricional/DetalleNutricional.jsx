@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { usePorcionNutricional } from '../../hooks/usePorcionNutricional'
 import { calcularPorcentajeDiario, formatearNumero } from '../../utils/formatoNutricional'
 import DistribucionEnergia from './DistribucionEnergia'
@@ -5,7 +6,15 @@ import FilaNutriente from './FilaNutriente'
 import SelectorPorcion from './SelectorPorcion'
 import styles from './TablaNutricional.module.css'
 
-export default function DetalleNutricional({ porcion, opcionesPorcion = [], energia, nutrientes = [] }) {
+export default function DetalleNutricional({
+  porcion,
+  opcionesPorcion = [],
+  energia,
+  nutrientes = [],
+  micronutrientes = [],
+  alergenos = [],
+}) {
+  const [verMicronutrientes, setVerMicronutrientes] = useState(false)
   const seleccion = usePorcionNutricional(porcion, opcionesPorcion)
   const { factor, gramos, errorGramos, estaGuardada } = seleccion
   const calorias = energia.valor * factor
@@ -51,7 +60,39 @@ export default function DetalleNutricional({ porcion, opcionesPorcion = [], ener
             <FilaNutriente key={id} {...nutriente} valor={valor * factor} />
           ))}
         </tbody>
+        {micronutrientes.length > 0 && (
+          <tbody>
+            <tr>
+              <th scope="rowgroup" colSpan={3}>
+                <button
+                  type="button"
+                  className={styles.desplegar}
+                  aria-expanded={verMicronutrientes}
+                  onClick={() => setVerMicronutrientes((visible) => !visible)}
+                >
+                  <span>Vitaminas y minerales</span>
+                  <span>{verMicronutrientes ? 'Ocultar' : `Ver ${micronutrientes.length}`}</span>
+                </button>
+              </th>
+            </tr>
+            {verMicronutrientes &&
+              micronutrientes.map(({ id, valor, ...nutriente }) => (
+                <FilaNutriente key={id} {...nutriente} valor={valor * factor} />
+              ))}
+          </tbody>
+        )}
       </table>
+
+      {alergenos.length > 0 && (
+        <div className={styles.alergenos}>
+          <strong>Contiene:</strong>
+          <ul role="list">
+            {alergenos.map((alergeno) => (
+              <li key={alergeno}>{alergeno}</li>
+            ))}
+          </ul>
+        </div>
+      )}
 
       <button
         type="button"
