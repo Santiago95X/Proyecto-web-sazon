@@ -1,25 +1,40 @@
+import { usePorcionNutricional } from '../../hooks/usePorcionNutricional'
 import { calcularPorcentajeDiario, formatearNumero } from '../../utils/formatoNutricional'
 import DistribucionEnergia from './DistribucionEnergia'
 import FilaNutriente from './FilaNutriente'
+import SelectorPorcion from './SelectorPorcion'
 import styles from './TablaNutricional.module.css'
 
-export default function DetalleNutricional({ porcion, energia, nutrientes = [] }) {
+export default function DetalleNutricional({ porcion, opcionesPorcion = [], energia, nutrientes = [] }) {
+  const seleccion = usePorcionNutricional(porcion, opcionesPorcion)
+  const { factor, gramos, errorGramos, estaGuardada } = seleccion
+  const calorias = energia.valor * factor
+
   return (
     <>
       <div className={styles.encabezado}>
         <span className={styles.secundario}>
-          Porción: {porcion.descripcion} ({porcion.gramos} g)
+          Porción base: {porcion.descripcion} ({porcion.gramos} g)
         </span>
-        <span className={styles.energia}>
-          <strong className={styles.energiaValor}>{formatearNumero(energia.valor)}</strong> {energia.unidad} ·{' '}
-          {calcularPorcentajeDiario(energia.valor, energia.valorDiario)}% VD
+        <span className={styles.energia} aria-live="polite">
+          <strong className={styles.energiaValor}>{formatearNumero(calorias)}</strong> {energia.unidad} ·{' '}
+          {calcularPorcentajeDiario(calorias, energia.valorDiario)}% VD
         </span>
       </div>
+
+      <SelectorPorcion
+        opciones={opcionesPorcion}
+        porcionId={seleccion.porcionId}
+        textoGramos={seleccion.textoGramos}
+        errorGramos={errorGramos}
+        onCambiarPorcion={seleccion.cambiarPorcion}
+        onCambiarGramos={seleccion.cambiarGramos}
+      />
 
       <DistribucionEnergia nutrientes={nutrientes} />
 
       <table className={styles.tabla}>
-        <caption className={styles.oculto}>Valores nutricionales por porción</caption>
+        <caption className={styles.oculto}>Valores nutricionales para {gramos} g</caption>
         <thead>
           <tr>
             <th scope="col">Nutriente</th>
@@ -32,11 +47,21 @@ export default function DetalleNutricional({ porcion, energia, nutrientes = [] }
           </tr>
         </thead>
         <tbody>
-          {nutrientes.map(({ id, ...nutriente }) => (
-            <FilaNutriente key={id} {...nutriente} />
+          {nutrientes.map(({ id, valor, ...nutriente }) => (
+            <FilaNutriente key={id} {...nutriente} valor={valor * factor} />
           ))}
         </tbody>
       </table>
+
+      <button
+        type="button"
+        className={styles.boton}
+        aria-pressed={estaGuardada}
+        disabled={Boolean(errorGramos)}
+        onClick={seleccion.alternarGuardada}
+      >
+        {estaGuardada ? '✓ Porción guardada · Quitar' : 'Guardar esta porción'}
+      </button>
 
       <small className={styles.secundario}>
         * Porcentaje del valor diario para una dieta de {formatearNumero(energia.valorDiario)} kcal.
