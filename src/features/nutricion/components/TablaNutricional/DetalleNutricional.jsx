@@ -13,7 +13,7 @@ export default function DetalleNutricional({ nombreReceta, porcion, energia, nut
         </span>
       </div>
 
-      <table className={styles.tabla}>
+      <table className={styles['nutricion-tabla']}>
         <caption className={styles.oculto}>Valores nutricionales por porción</caption>
         <thead>
           <tr>
@@ -24,6 +24,7 @@ export default function DetalleNutricional({ nombreReceta, porcion, energia, nut
           </tr>
         </thead>
         <tbody>
+          <FilaNutriente nombre="Energía" valor={energia.valor} unidad={energia.unidad} />
           {nutrientes.map(({ id, nombre, valor, unidad }) => (
             <FilaNutriente key={id} nombre={nombre} valor={valor} unidad={unidad} />
           ))}
